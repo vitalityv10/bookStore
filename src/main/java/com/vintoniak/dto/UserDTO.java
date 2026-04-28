@@ -17,9 +17,6 @@ public class UserDTO {
 
     public static UserDTO toUserDTO(User user) {
         return new UserDTO(
-                user.getUsername(),
-                user.getPassword(),
-                user.getEmail()
         );
     }
 

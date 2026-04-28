@@ -28,7 +28,7 @@ public abstract class Dao<T, D extends Number>
     @Override
     public T save(T t) {
         return transactionUtil.executeTransaction(session -> {
-            session.persist(t);
+            session.merge(t);
             return t;
         });
     }

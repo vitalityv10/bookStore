@@ -10,7 +10,7 @@
         <property name="connection.password">password123</property>
         <property name="hibernate.dialect">org.hibernate.dialect.PostgreSQLDialect</property>
         <property name="hibernate.show_sql">true</property>
-        <property name="hibernate.hbm2ddl.auto">update</property>
+        <property name="hibernate.hbm2ddl.auto">validate</property>
 
         <property name="hibernate.jdbc.time_zone">UTC</property>
     </session-factory>

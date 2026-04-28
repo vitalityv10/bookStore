@@ -23,5 +23,4 @@ public class PasswordEncoder {
         String hashedRaw = encode(rawPassword);
         return hashedRaw.equals(encodedPassword);
     }
-
 }
