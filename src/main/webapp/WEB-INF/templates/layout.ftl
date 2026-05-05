@@ -4,7 +4,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>${title!"OrangeStore"}</title>
+        <title>${title!"BookStore"}</title>
 
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
               rel="stylesheet"
@@ -28,6 +28,11 @@
                     <li class="nav-item">
                         <a class="nav-link" href="${contextPath!""}/home">Головна</a>
                     </li>
+                    <#if (currentUserRole!) == "ADMIN">
+                        <li class="nav-item">
+                            <a class="nav-link text-warning fw-bold" href="${contextPath!}/admin/add-book">➕ Додати книгу</a>
+                        </li>
+                    </#if>
                 </ul>
 
                 <ul class="navbar-nav ms-auto">

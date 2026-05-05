@@ -13,7 +13,7 @@ import java.util.Map;
 
 public class FirebaseUserService {
 
-    private final UserDao userDao = new UserDao(User.class, new TransactionUtil());
+    private final UserDao userDao = new UserDao(User.class);
 
     public User authenticateAndSync(String idToken) {
         try {
