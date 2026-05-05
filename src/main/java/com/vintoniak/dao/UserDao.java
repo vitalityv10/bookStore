@@ -11,9 +11,8 @@ import java.util.Objects;
 import java.util.Optional;
 
 public class UserDao extends Dao<User, Long> {
-    public UserDao(Class<User> entityClass,
-                   TransactionUtil transactionUtil) {
-        super(entityClass, transactionUtil);
+    public UserDao(Class<User> entityClass) {
+        super(entityClass, TransactionUtil.getInstance());
     }
 
 

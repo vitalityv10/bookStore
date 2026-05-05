@@ -22,16 +22,13 @@ public class ViewModelFilter implements Filter {
 
         HttpServletRequest httpRequest = (HttpServletRequest) request;
 
-        // contextPath
         request.setAttribute("contextPath", httpRequest.getContextPath());
 
-        // 🔥 Firebase Web Config (через один централізований метод)
         Map<String, Object> firebaseAttrs = FirebaseConfig.getFirebaseWebConfig();
         for (Map.Entry<String, Object> entry : firebaseAttrs.entrySet()) {
             request.setAttribute(entry.getKey(), entry.getValue());
         }
 
-        // 🔐 Session / Auth data
         HttpSession session = httpRequest.getSession(false);
 
         if (session != null && session.getAttribute("userId") != null) {
@@ -39,6 +36,7 @@ public class ViewModelFilter implements Filter {
 
             request.setAttribute("currentUserId", session.getAttribute("userId"));
             request.setAttribute("currentUserEmail", session.getAttribute("userEmail"));
+
             request.setAttribute("currentUserRole", session.getAttribute("userRole"));
             request.setAttribute("currentDisplayName", session.getAttribute("displayName"));
 

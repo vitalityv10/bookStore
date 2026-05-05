@@ -12,5 +12,8 @@ public interface BookService {
     Optional<BookDTO> getById(Long id);
     BookDTO update(Book book, Long id);
     BookDTO add(Book book);
+    void deleteBook(Long id);
+    List<BookDTO> getFilteredBooks(String query, String category, int page, int size);
+    int getTotalPages(String query, String category, int size);
 
 }

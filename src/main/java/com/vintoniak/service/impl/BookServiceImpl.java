@@ -31,11 +31,42 @@ public class BookServiceImpl implements BookService {
 
     @Override
     public BookDTO update(Book book, Long id) {
-        return null;
+        return bookDao.get(id).map(existingBook -> {
+
+            existingBook.setTitle(book.getTitle());
+            existingBook.setAuthor(book.getAuthor());
+            existingBook.setPrice(book.getPrice());
+            existingBook.setCategory(book.getCategory());
+            existingBook.setPhotoUrl(book.getPhotoUrl());
+            existingBook.setPublisher(book.getPublisher());
+            existingBook.setPublishedDate(book.getPublishedDate());
+
+            bookDao.update(existingBook);
+            return BookDTO.toBookDTO(existingBook);
+        }).orElseThrow(() -> new RuntimeException("Book Not Found with id: " + id));
     }
 
     @Override
     public BookDTO add(Book book) {
-        return null;
+        Book savedBook = bookDao.save(book);
+        return BookDTO.toBookDTO(savedBook);
+    }
+
+    @Override
+    public List<BookDTO> getFilteredBooks(String query, String category, int page, int size) {
+        int offset = (page - 1) * size;
+        return bookDao.findFiltered(query, category, offset, size).stream()
+                .map(BookDTO::toBookDTO)
+                .toList();
+    }
+
+    @Override
+    public int getTotalPages(String query, String category, int size) {
+        long totalCount = bookDao.countFiltered(query, category);
+        return (int) Math.ceil((double) totalCount / size);
+    }
+    @Override
+    public void deleteBook(Long id) {
+        bookDao.delete(id);
     }
 }

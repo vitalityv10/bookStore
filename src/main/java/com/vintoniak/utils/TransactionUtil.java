@@ -1,5 +1,6 @@
 package com.vintoniak.utils;
 
+import lombok.Getter;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -8,8 +9,13 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 
 public class TransactionUtil {
+    private static final TransactionUtil INSTANCE = new TransactionUtil();
 
-    public  void executeTransaction(Consumer<Session> action) {
+    public static TransactionUtil getInstance() {
+        return INSTANCE;
+    }
+
+    public void executeTransaction(Consumer<Session> action) {
         Transaction transaction = null;
         try(Session session = SessionFactoryConf.getSession().openSession()){
             transaction = session.getTransaction();

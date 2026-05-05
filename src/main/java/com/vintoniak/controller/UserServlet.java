@@ -140,8 +140,7 @@ public class UserServlet extends BaseServlet {
             session.setAttribute("firebaseUid", user.getFirebaseUid());
             session.setAttribute("userEmail", user.getEmail());
             session.setAttribute("displayName", user.getDisplayName());
-            session.setAttribute("userRole", user.getRole());
-            session.setAttribute("provider", user.getProvider());
+            session.setAttribute("userRole", user.getRole() != null ? user.getRole().toString() : "USER");            session.setAttribute("provider", user.getProvider());
             session.setAttribute("emailVerified", user.getEmailVerified());
             session.setAttribute("enabled", user.getEnabled());
             session.setAttribute("photoUrl", user.getPhotoUrl());

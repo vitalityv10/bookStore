@@ -10,7 +10,7 @@ import java.util.Optional;
 public abstract class Dao<T, D extends Number>
         implements Crud<T, D> {
     private Class<T> entityClass;
-    private TransactionUtil transactionUtil;
+    protected TransactionUtil transactionUtil;
 
     public Dao(Class<T> entityClass, TransactionUtil transactionUtil) {
         this.entityClass = entityClass;
@@ -28,8 +28,9 @@ public abstract class Dao<T, D extends Number>
     @Override
     public T save(T t) {
         return transactionUtil.executeTransaction(session -> {
-            session.merge(t);
-            return t;
+            T savedEntity = (T) session.merge(t);
+            session.flush();
+            return savedEntity;
         });
     }
 

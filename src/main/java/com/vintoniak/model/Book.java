@@ -24,7 +24,6 @@ public class Book {
     private String publisher;
 
     @Column(name = "published_date")
-
     private String publishedDate;
     private String description;
     private String category;
