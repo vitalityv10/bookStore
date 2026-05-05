@@ -97,35 +97,116 @@
         </nav>
     </#if>
 
+    <div class="modal fade" id="orderModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">📦 Оформлення замовлення</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="orderForm">
+                    <div class="modal-body">
+                        <input type="hidden" id="modalBookId" name="bookId">
+
+                        <div class="mb-3">
+                            <label class="form-label">Кількість</label>
+                            <div class="input-group">
+                                <button type="button" class="btn btn-outline-secondary" onclick="changeQty(-1)">-</button>
+                                <input type="number" id="modalQuantity" name="quantity" class="form-control text-center" value="1" min="1" readonly>
+                                <button type="button" class="btn btn-outline-secondary" onclick="changeQty(1)">+</button>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Адреса доставки</label>
+                            <textarea class="form-control" name="address" placeholder="Місто, відділення пошти або вулиця" required></textarea>
+                        </div>
+
+                        <hr>
+                        <h6>💳 Оплата картою</h6>
+                        <div class="mb-3">
+                            <input type="text" class="form-control mb-2" placeholder="Номер карти (16 цифр)" required pattern="\d{16}">
+                            <div class="row">
+                                <div class="col-6">
+                                    <input type="text" class="form-control" placeholder="ММ/РР" required pattern="\d{2}/\d{2}">
+                                </div>
+                                <div class="col-6">
+                                    <input type="password" class="form-control" placeholder="CVV" required pattern="\d{3}">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Скасувати</button>
+                        <button type="submit" class="btn btn-success">Підтвердити оплату</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
     <script>
-        document.querySelectorAll('.buy-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                if (!window['appConfig']['auth']['isAuthenticated']) {
-                    alert("Будь ласка, увійдіть в акаунт, щоб купувати книги!");
-                    window.location.href = window['appConfig']['contextPath'] + "/user/login";
-                    return;
-                }
-                const bookId = this.getAttribute('data-book-id');
-                console.log("Додано в кошик книгу з ID:", bookId);
-            });
-        });
-        document.querySelectorAll('.delete-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                if (confirm("Ви впевнені, що хочете видалити цю книгу?")) {
+        let orderModal;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const modalElement = document.getElementById('orderModal');
+
+            if (modalElement) {
+                orderModal = new bootstrap.Modal(modalElement);
+            }
+
+            document.querySelectorAll('.buy-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (!window['appConfig'] || !window['appConfig']['auth']['isAuthenticated']) {
+                        alert("Будь ласка, увійдіть в акаунт, щоб купувати книги!");
+                        window.location.href = (window['appConfig'] ? window['appConfig']['contextPath'] : "") + "/user/login";
+                        return;
+                    }
+
                     const bookId = this.getAttribute('data-book-id');
+                    const modalBookIdInput = document.getElementById('modalBookId');
+                    const modalQtyInput = document.getElementById('modalQuantity');
 
-                    fetch("${contextPath!}/admin/delete-book?id=" + bookId, {
-                        method: 'POST'
-                    }).then(response => {
-                        if (response.ok) {
-                            location.reload();
-                        } else {
-                            alert("Помилка при видаленні");
-                        }
-                    });
-                }
+                    if (modalBookIdInput) modalBookIdInput.value = bookId;
+                    if (modalQtyInput) modalQtyInput.value = 1;
+
+                    if (orderModal) orderModal.show();
+                });
+            });
+
+            const orderForm = document.getElementById('orderForm');
+            if (orderForm) {
+                orderForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert("Дякуємо! Оплата пройшла успішно. Ваше замовлення готується до відправки.");
+                    if (orderModal) orderModal.hide();
+                });
+            }
+
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (confirm("Ви впевнені, що хочете видалити цю книгу?")) {
+                        const bookId = this.getAttribute('data-book-id');
+                        fetch("${contextPath!}/admin/delete-book?id=" + bookId, {
+                            method: 'POST'
+                        }).then(response => {
+                            if (response.ok) {
+                                location.reload();
+                            } else {
+                                alert("Помилка при видаленні");
+                            }
+                        });
+                    }
+                });
             });
         });
 
+        function changeQty(delta) {
+            const input = document.getElementById('modalQuantity');
+            if (input) {
+                let val = parseInt(input.value) + delta;
+                if (val < 1) val = 1;
+                input.value = val;
+            }
+        }
     </script>
 </@u.layout>
